@@ -63,6 +63,11 @@ func TestParseDerived(t *testing.T) {
 			errMsg:  "timeseries operations cannot be nested",
 		},
 		{
+			name:    "sample rate function",
+			input:   "SAMPLE_RATE()",
+			wantErr: false,
+		},
+		{
 			name:    "unknown function",
 			input:   "DECREASE(1)",
 			wantErr: true,

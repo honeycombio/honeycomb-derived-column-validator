@@ -186,6 +186,9 @@ WHITESPACE: [\p{White_Space}]+ -> skip;
 **INGEST_TIMESTAMP()** - Returns when event was ingested as Unix timestamp
 - Example: `INGEST_TIMESTAMP()`
 
+**SAMPLE_RATE()** - Returns the event's sample rate, or 1 if the event has none
+- Example: `SAMPLE_RATE()`
+
 **FORMAT_TIME(format, timestamp)** - Formats timestamp using strftime syntax
 - Example: `FORMAT_TIME("%Y-%m-%d", EVENT_TIMESTAMP())`
 - Example: `FORMAT_TIME("%A", $order_timestamp)` // day name
