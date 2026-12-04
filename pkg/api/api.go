@@ -50,6 +50,7 @@ const (
 	// Event metadata
 	DeriveOp_D_EVENT_TIMESTAMP  DeriveOp = 42
 	DeriveOp_D_INGEST_TIMESTAMP DeriveOp = 43
+	DeriveOp_D_SAMPLE_RATE      DeriveOp = 61
 	// For != operator
 	DeriveOp_D_NOT_IN DeriveOp = 58
 )

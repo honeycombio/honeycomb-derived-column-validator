@@ -115,6 +115,8 @@ func lookupOp(str string) api.DeriveOp {
 		return api.DeriveOp_D_EVENT_TIMESTAMP
 	case "INGEST_TIMESTAMP":
 		return api.DeriveOp_D_INGEST_TIMESTAMP
+	case "SAMPLE_RATE":
+		return api.DeriveOp_D_SAMPLE_RATE
 	case "MOD", "%":
 		return api.DeriveOp_D_MOD
 	case "FORMAT_TIME":
