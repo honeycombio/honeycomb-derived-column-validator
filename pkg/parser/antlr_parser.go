@@ -150,7 +150,48 @@ func (l *antlrListener) exitFunOrOp() {
 }
 
 func (l *antlrListener) EnterFun(c *FunContext) {
-	l.enterFunOrOp(c.Funcname().GetText())
+	name := c.Funcname().GetText()
+	if name == maybeFunc {
+		l.enterMaybe(c)
+		return
+	}
+	l.enterFunOrOp(name)
+}
+
+// maybeFunc is the column accessor MAYBE("name"). Hound resolves it against the
+// dataset's schema, which this validator does not have, so only the shape of the
+// call is checked. The messages match Hound's.
+const maybeFunc = "MAYBE"
+
+func (l *antlrListener) enterMaybe(c *FunContext) {
+	if l.hasTimeseriesAncestor(c) {
+		l.err(maybeFunc, "cannot be used inside a timeseries operation")
+	}
+
+	params := c.Params()
+	switch {
+	case params == nil || params.Params() != nil:
+		l.err(maybeFunc + "() expects 1 argument")
+	default:
+		arg, _ := params.Expr().(*ExprContext)
+		if arg == nil || arg.Literal() == nil || (arg.Literal().STRING() == nil && arg.Literal().RAWSTRING() == nil) {
+			l.err(maybeFunc + "() argument must be a string literal naming a column")
+		}
+	}
+
+	l.vals = append(l.vals, &api.DerivedValue{
+		Op:     api.DeriveOp_D_COALESCE,
+		Params: make([]*api.DerivedParam, 0, 1),
+	})
+}
+
+func (l *antlrListener) hasTimeseriesAncestor(c *FunContext) bool {
+	for node := c.GetParent(); node != nil; node = node.GetParent() {
+		if fun, ok := node.(*FunContext); ok && lookupTimeseriesOp(fun.Funcname().GetText()) != TimeseriesOpNone {
+			return true
+		}
+	}
+	return false
 }
 
 func (l *antlrListener) ExitFun(c *FunContext) {

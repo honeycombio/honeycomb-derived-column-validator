@@ -69,6 +69,12 @@ WHITESPACE: [\p{White_Space}]+ -> skip;
 - Returns the first non-null, non-empty argument
 - Example: `COALESCE($user_id, $anonymous_id, "unknown")`
 
+**MAYBE("column name")**
+- Reads the named column, or evaluates to null when the dataset does not have it (a plain `$column` reference to a missing column is an error)
+- The argument must be a string literal, not an expression or a `$column` reference
+- Not allowed inside timeseries operations such as `LAST`
+- Example: `COALESCE(MAYBE("url.full"), MAYBE("http.url"))`
+
 ### Comparison Operators
 
 **LT(arg1, arg2)** - Less than: arg1 < arg2
